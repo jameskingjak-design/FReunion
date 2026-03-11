@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Owens Family Reunion</title>
+  <style>
+    :root{
+      --bg:#fafafa; --card:#fff; --text:#111; --muted:#666; --border:#e6e6e6;
+      --accent:#111; --soft:#f4f4f5; --good:#0a7a3d;
+      --radius:18px;
+      --shadow: 0 10px 28px rgba(0,0,0,.06);
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; color:var(--text); background:var(--bg);}
+    a{color:inherit}
+    header{
+      position:sticky; top:0; z-index:50;
+      background: rgba(255,255,255,.8);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--border);
+    }
+    .wrap{max-width:var(--max); margin:0 auto; padding:16px;}
+    .topbar{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+    .brand{display:flex; gap:12px; align-items:center;}
+    .logo{width:42px; height:42px; border-radius:14px; background:var(--accent); color:#fff; display:grid; place-items:center; font-weight:800;}
+    .title{line-height:1.1}
+    .title small{display:block; color:var(--muted); font-size:12px}
+    .title strong{display:block; font-size:18px}
+    .btns{display:flex; gap:10px; flex-wrap:wrap}
+    button{
+      border:1px solid var(--border); background:#fff; color:var(--text);
+      padding:10px 12px; border-radius:14px; cursor:pointer;
+      box-shadow: 0 2px 0 rgba(0,0,0,.02);
+    }
+    button.primary{background:var(--accent); color:#fff; border-color:var(--accent);}
+    button:hover{filter:brightness(.98)}
+    main{padding:22px 0 50px;}
+    .grid{display:grid; gap:16px;}
+    .hero{
+      background:var(--card); border:1px solid var(--border); border-radius:26px;
+      box-shadow:var(--shadow); padding:18px;
+    }
+    .hero h1{margin:0 0 6px; font-size:26px;}
+    .hero p{margin:0; color:var(--muted);}
+    .stats{display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:10px; margin-top:16px;}
+    .stat{background:#fff; border:1px solid var(--border); border-radius:18px; padding:12px;}
+    .stat .k{font-size:12px; color:var(--muted);}
+    .stat .v{font-size:20px; font-weight:700; margin-top:4px;}
+    @media (max-width:900px){ .stats{grid-template-columns: repeat(2, minmax(0,1fr));} }
+    .card{
+      background:var(--card); border:1px solid var(--border); border-radius:26px;
+      box-shadow: var(--shadow); padding:18px;
+    }
+    .card h2{margin:0 0 4px; font-size:20px;}
+    .card p.sub{margin:0 0 12px; color:var(--muted); font-size:13px;}
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    input, select, textarea{
+      width:100%;
+      padding:10px 12px; border-radius:14px; border:1px solid var(--border);
+      background:#fff; font-size:14px;
+    }
+    textarea{min-height:100px; resize:vertical;}
+    .two{display:grid; grid-template-columns: 1fr 1fr; gap:10px;}
+    @media (max-width:780px){ .two{grid-template-columns:1fr;} }
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:6px 10px; border:1px solid var(--border); border-radius:999px; background:#fff; font-size:12px; color:var(--muted);
+    }
+    .section{margin-top:16px;}
+    details{
+      border:1px solid var(--border); border-radius:18px; background:#fff;
+      padding:10px 12px;
+    }
+    details + details{margin-top:10px}
+    summary{
+      cursor:pointer; list-style:none;
+      display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+      font-weight:700;
+    }
+    summary::-webkit-details-marker{display:none}
+    .summary-sub{font-weight:400; color:var(--muted); font-size:12px; margin-top:4px}
+    .memberlist{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+    .chip{display:inline-flex; gap:8px; align-items:center; border:1px solid var(--border); background:#fff; border-radius:999px; padding:6px 10px; font-size:13px;}
+    .avatar{width:24px; height:24px; border-radius:999px; background:var(--accent); color:#fff; display:grid; place-items:center; font-size:11px; font-weight:800;}
+    .chip button{padding:5px 8px; border-radius:999px; border:1px solid var(--border); background:#fff;}
+    .muted{color:var(--muted)}
+    .divider{height:1px; background:var(--border); margin:14px 0;}
+    .tabs{display:flex; gap:8px; flex-wrap:wrap;}
+    .tab{border:1px solid var(--border); background:#fff; border-radius:999px; padding:8px 10px; font-size:13px; cursor:pointer;}
+    .tab.active{background:var(--accent); color:#fff; border-color:var(--accent);}
+    .hidden{display:none}
+    .good{color:var(--good); font-weight:700}
+    footer{color:var(--muted); text-align:center; margin-top:24px; font-size:13px;}
+    .small{font-size:12px; color:var(--muted)}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <div class="brand">
+      <div class="logo">OF</div>
+      <div class="title">
+        <small>The Owens Family Reunion</small>
+        <strong>Welcome home.</strong>
+      </div>
+    </div>
+    <div class="btns">
+      <button id="btnExport">Export Data</button>
+      <button id="btnReset">Reset</button>
+      <button class="primary" id="btnOpenSignup">Sign up</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Family. Legacy. Togetherness.</h1>
+    <p>Sign up under your branch, volunteer to help, and pay dues — all in one place.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="k">Signed up</div><div class="v" id="statMembers">0</div></div>
+      <div class="stat"><div class="k">Volunteer signups</div><div class="v" id="statVol">0</div></div>
+      <div class="stat"><div class="k">People paid (demo)</div><div class="v" id="statPaidPeople">0</div></div>
+      <div class="stat"><div class="k">Dues total (demo)</div><div class="v" id="statPaidAmt">$0</div></div>
+    </div>
+  </section>
+
+  <section class="grid section">
+    <div class="card">
+      <h2>Our Family Statement</h2>
+      <p class="sub">Edit anytime — saved in your browser.</p>
+      <textarea id="familyStatement"></textarea>
+      <div class="small">Tip: when you’re ready, you can connect this to a shared database so everyone sees the same updates.</div>
+    </div>
+
+    <div class="card" id="tree">
+      <h2>Family Tree</h2>
+      <p class="sub">Titled: The Owens Family Reunion — beginning with Clifton Owens Sr. and Lessie Bee Owens.</p>
+
+      <div class="row">
+        <span class="pill">Patriarch: <strong>Clifton Owens Sr.</strong></span>
+        <span class="pill">Matriarch: <strong>Lessie Bee Owens</strong></span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="two">
+        <div>
+          <label class="small">Search branches or names</label>
+          <input id="searchTree" placeholder="Type a name or branch…" />
+        </div>
+        <div>
+          <label class="small">Quick add to branch</label>
+          <div class="row">
+            <select id="quickBranch"></select>
+            <button class="primary" id="quickAddBtn" style="white-space:nowrap">Add someone</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="treeList"></div>
+    </div>
+
+    <div class="card" id="volunteer">
+      <h2>Volunteer Services</h2>
+      <p class="sub">Pick a category and sign up — your name will appear in that roster.</p>
+
+      <div class="two">
+        <div>
+          <label class="small">Category</label>
+          <select id="volCategory"></select>
+          <div class="small" id="volDesc"></div>
+
+          <div class="section">
+            <label class="small">Name</label>
+            <input id="volName" placeholder="Your name" />
+          </div>
+
+          <div class="two section">
+            <div>
+              <label class="small">Email (optional)</label>
+              <input id="volEmail" placeholder="name@email.com" />
+            </div>
+            <div>
+              <label class="small">Phone (optional)</label>
+              <input id="volPhone" placeholder="(555) 555-5555" />
+            </div>
+          </div>
+
+          <div class="section">
+            <label class="small">Preferred tasks (optional)</label>
+            <div id="volTasks"></div>
+          </div>
+
+          <div class="section">
+            <label class="small">Availability (optional)</label>
+            <input id="volAvail" placeholder="e.g., Saturday 10–2, Sunday morning" />
+          </div>
+
+          <div class="section">
+            <button class="primary" id="volAddBtn">Add volunteer</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="row" style="justify-content:space-between">
+            <div>
+              <div style="font-weight:700;">Volunteer Rosters</div>
+              <div class="small">See who’s helping where.</div>
+            </div>
+            <span class="pill">Total: <strong id="volTotalBadge">0</strong></span>
+          </div>
+
+          <div class="section" id="volRosters"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="payments">
+      <h2>Dues + Tee Shirts</h2>
+      <p class="sub">Dues are $25 per person. Collect tee shirt size quantities with each order.</p>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="pay">Pay / Order</button>
+        <button class="tab" data-tab="orders">Order List</button>
+        <button class="tab" data-tab="paymentsSetup">Payment Setup</button>
+      </div>
+
+      <div class="section" id="tab-pay">
+        <div class="two">
+          <div>
+            <label class="small">Name</label>
+            <input id="orderName" placeholder="Your name" />
+            <div class="section">
+              <label class="small">Email (optional)</label>
+              <input id="orderEmail" placeholder="name@email.com" />
+            </div>
+
+            <div class="two section">
+              <div>
+                <label class="small">Branch</label>
+                <select id="orderBranch"></select>
+              </div>
+              <div>
+                <label class="small"># of people</label>
+                <input id="orderPeople" type="number" min="0" value="1" />
+              </div>
+            </div>
+
+            <div class="section" style="border:1px solid var(--border); background:var(--soft); border-radius:18px; padding:12px;">
+              <div class="row" style="justify-content:space-between">
+                <div class="muted">Dues total</div>
+                <div style="font-weight:800; font-size:18px;" id="duesTotal">$25</div>
+              </div>
+              <div class="small" id="duesLine">25 × 1 people</div>
+            </div>
+
+            <div class="section">
+              <label class="small">Tee shirt sizes (quantities)</label>
+              <div class="two" id="shirtsGrid"></div>
+            </div>
+
+            <div class="section">
+              <label class="small">Notes (optional)</label>
+              <textarea id="orderNotes" placeholder="Any additional notes…"></textarea>
+            </div>
+
+            <div class="row section">
+              <button class="primary" id="orderSubmit">Submit order (demo)</button>
+
+              <!-- PAYMENT BUTTONS (replace these links with your own) -->
+              <a id="payLink" href="#" target="_blank" style="text-decoration:none">
+                <button style="white-space:nowrap">Pay online</button>
+              </a>
+            </div>
+
+            <div class="small">
+              <strong>Pay online:</strong> paste your Stripe Payment Link or Square Checkout link into the script (look for PAY_LINK below).
+            </div>
+          </div>
+
+          <div>
+            <div style="font-weight:700;">Quick links</div>
+            <div class="small">Use these sections to guide your family.</div>
+            <div class="section">
+              <a href="#tree" style="text-decoration:none">
+                <div style="border:1px solid var(--border); background:var(--soft); border-radius:18px; padding:12px;">
+                  <div style="font-weight:800;">Family Tree</div>
+                  <div class="small">Sign up under your branch.</div>
+                </div>
+              </a>
+            </div>
+            <div class="section">
+              <a href="#volunteer" style="text-decoration:none">
+                <div style="border:1px solid var(--border); background:var(--soft); border-radius:18px; padding:12px;">
+                  <div style="font-weight:800;">Volunteer Services</div>
+                  <div class="small">Choose a category to help.</div>
+                </div>
+              </a>
+            </div>
+            <div class="section">
+              <div style="border:1px solid var(--border); background:var(--soft); border-radius:18px; padding:12px;">
+                <div style="font-weight:800;">Privacy note</div>
+                <div class="small">This version saves to your browser only (localStorage). For shared lists, we can connect a database later.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section hidden" id="tab-orders">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <div style="font-weight:700;">Orders</div>
+            <div class="small">Demo list. Toggle paid to simulate payment status.</div>
+          </div>
+          <span class="pill">Total: <strong id="ordersCount">0</strong></span>
+        </div>
+        <div class="section" id="ordersList"></div>
+      </div>
+
+      <div class="section hidden" id="tab-paymentsSetup">
+        <div style="font-weight:700;">Payment Setup (easy mode)</div>
+        <p class="small">
+          Easiest real payment without coding:
+          <br>• Create a <strong>Stripe Payment Link</strong> or <strong>Square Checkout Link</strong>
+          <br>• Paste the link into <code>PAY_LINK</code> in the script below
+          <br>• The “Pay online” button will send people to checkout
+        </p>
+        <div style="border:1px solid var(--border); background:var(--soft); border-radius:18px; padding:12px;">
+          <div class="small">
+            If you want the payment to automatically mark people as “Paid” and save shirt sizes centrally,
+            that requires a database + webhook later. This file keeps it simple for now.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> The Owens Family Reunion • Built with love
+  </footer>
+</main>
+
+<!-- Simple modal -->
+<div id="modal" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,.35); display:grid; place-items:center; padding:16px; z-index:100;">
+  <div style="width:min(560px, 100%); background:#fff; border-radius:24px; border:1px solid var(--border); box-shadow:var(--shadow); padding:16px;">
+    <div class="row" style="justify-content:space-between">
+      <div style="font-weight:800;">Sign up under a family branch</div>
+      <button id="modalClose">Close</button>
+    </div>
+    <div class="small" style="margin-top:4px;">Add your name under the child you’re connected to (or Family Friends).</div>
+
+    <div class="section">
+      <label class="small">Choose branch</label>
+      <select id="signupBranch"></select>
+    </div>
+    <div class="section">
+      <label class="small">Your name</label>
+      <input id="signupName" placeholder="e.g., James Owens" />
+    </div>
+    <div class="section">
+      <label class="small">Email (optional)</label>
+      <input id="signupEmail" placeholder="name@email.com" />
+    </div>
+    <div class="section">
+      <label class="small">Notes (optional)</label>
+      <textarea id="signupNotes" placeholder="Kids coming, dietary needs, etc."></textarea>
+    </div>
+
+    <div class="row section" style="justify-content:flex-end">
+      <button class="primary" id="signupSubmit">Add me</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /***************
+   * CONFIG
+   ***************/
+  const STORAGE_KEY = "owens_reunion_site_html_v1";
+
+  const PATRIARCH = "Clifton Owens Sr.";
+  const MATRIARCH = "Lessie Bee Owens";
+
+  const CHILD_BRANCHES = [
+    "Elmon","Mary","Shirley","Ruthie Mae","Yourley Buck","Verlee","Lessie Bee Allie","Neomi",
+    "Clifton Jr Tuna","Gregory","Dora","Connie","Twila","Versie","Willie","Family Friends"
+  ];
+
+  const VOL_CATEGORIES = [
+    { key:"cook", title:"Cook", desc:"Grill / kitchen help, meal prep, serve hot items.", tasks:["Breakfast","Lunch","Dinner","Desserts"] },
+    { key:"food_services", title:"Food Services", desc:"Beverage table, ice runs, serving line, cleanup.", tasks:["Beverages","Serving","Dish/Trash","Restock"] },
+    { key:"setup_teardown", title:"Setup & Tear Down", desc:"Chairs/tables, decor, tents, load-in/load-out.", tasks:["Friday Setup","Day-of Setup","End-of-day Tear Down"] },
+    { key:"music", title:"Music", desc:"DJ playlist, speakers, microphone, announcements.", tasks:["DJ/Playlist","Sound Setup","MC/Announcements"] },
+    { key:"games", title:"Games & Entertainment", desc:"Organize games, prizes, kids’ activities, photos.", tasks:["Kids Games","Family Olympics","Trivia","Photo Booth"] },
+    { key:"welcome", title:"Welcome / Check-in", desc:"Greet guests, wristbands/name tags, directions.", tasks:["Check-in Table","Name Tags","Parking Help"] },
+  ];
+
+  const TSHIRT_SIZES = ["YS","YM","YL","S","M","L","XL","2XL","3XL","4XL"];
+
+  // 🔥 Replace this with your real Stripe Payment Link or Square Checkout link:
+  const PAY_LINK = "https://example.com/your-payment-link";
+
+  /***************
+   * STATE
+   ***************/
+  function defaultState(){
+    return {
+      statement: "We are the descendants of Clifton Owens Sr. and Lessie Bee Owens — rooted in love, faith, resilience, and family. This reunion is a celebration of our history, our togetherness, and the generations to come.",
+      branches: Object.fromEntries(CHILD_BRANCHES.map(b => [b, { members: [] }])),
+      volunteers: Object.fromEntries(VOL_CATEGORIES.map(c => [c.key, []])),
+      orders: []
+    };
+  }
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return defaultState();
+      return JSON.parse(raw);
+    }catch(e){
+      return defaultState();
+    }
+  }
+  function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+  function uid(){ return Math.random().toString(16).slice(2) + Date.now().toString(16); }
+  function initials(name){
+    return (name || "").trim().split(/\s+/).slice(0,2).map(p => (p[0]||"").toUpperCase()).join("") || "OF";
+  }
+  function money(n){
+    return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n||0);
+  }
+
+  let state = load();
+
+  /***************
+   * DOM HELPERS
+   ***************/
+  const $ = (id)=>document.getElementById(id);
+  const yearEl = $("year");
+  yearEl.textContent = new Date().getFullYear();
+
+  $("payLink").href = PAY_LINK;
+
+  function setOptions(selectEl, items){
+    selectEl.innerHTML = "";
+    items.forEach(v=>{
+      const o = document.createElement("option");
+      o.value = v; o.textContent = v;
+      selectEl.appendChild(o);
+    });
+  }
+
+  /***************
+   * RENDER
+   ***************/
+  function computeStats(){
+    const totalMembers = CHILD_BRANCHES.reduce((sum,b)=> sum + (state.branches[b]?.members?.length || 0), 0);
+    const totalVol = Object.values(state.volunteers).reduce((sum,arr)=> sum + (arr?.length || 0), 0);
+    const paidPeople = state.orders.reduce((sum,o)=> sum + (Number(o.people)||0), 0);
+    const paidAmt = paidPeople * 25;
+    return { totalMembers, totalVol, paidPeople, paidAmt };
+  }
+
+  function renderStats(){
+    const s = computeStats();
+    $("statMembers").textContent = s.totalMembers;
+    $("statVol").textContent = s.totalVol;
+    $("statPaidPeople").textContent = s.paidPeople;
+    $("statPaidAmt").textContent = money(s.paidAmt);
+    $("volTotalBadge").textContent = s.totalVol;
+    $("ordersCount").textContent = state.orders.length;
+  }
+
+  function renderStatement(){
+    $("familyStatement").value = state.statement;
+  }
+
+  function renderTree(){
+    const q = ($("searchTree").value || "").trim().toLowerCase();
+    const container = $("treeList");
+    container.innerHTML = "";
+
+    const branches = CHILD_BRANCHES.filter(b=>{
+      if(!q) return true;
+      const names = (state.branches[b]?.members || []).map(m => (m.name||"").toLowerCase()).join(" ");
+      return b.toLowerCase().includes(q) || names.includes(q);
+    });
+
+    branches.forEach(branchName=>{
+      const members = state.branches[branchName]?.members || [];
+      const d = document.createElement("details");
+      d.innerHTML = `
+        <summary>
+          <div>
+            ${branchName}
+            <div class="summary-sub">${members.length} signed up</div>
+          </div>
+          <div class="pill">${members.length}</div>
+        </summary>
+        <div class="memberlist" id="ml-${cssSafe(branchName)}"></div>
+        <div class="section">
+          <button data-add="${escapeHtml(branchName)}">Add someone to ${escapeHtml(branchName)}</button>
+        </div>
+      `;
+      container.appendChild(d);
+
+      const list = d.querySelector(`#ml-${cssSafe(branchName)}`);
+      if(!members.length){
+        const em = document.createElement("div");
+        em.className = "small muted";
+        em.textContent = "No one has signed up under this branch yet.";
+        list.appendChild(em);
+      } else {
+        members.forEach(m=>{
+          const chip = document.createElement("div");
+          chip.className = "chip";
+          chip.innerHTML = `
+            <span class="avatar">${initials(m.name)}</span>
+            <span>${escapeHtml(m.name)}</span>
+            <button data-remove="${m.id}" data-branch="${escapeHtml(branchName)}">Remove</button>
+          `;
+          list.appendChild(chip);
+        });
+      }
+
+      // Add button inside details
+      d.querySelector(`[data-add]`).addEventListener("click", ()=>{
+        openModal(branchName);
+      });
+
+      // Remove member
+      d.querySelectorAll(`[data-remove]`).forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const id = btn.getAttribute("data-remove");
+          const b = btn.getAttribute("data-branch");
+          state.branches[b].members = (state.branches[b].members || []).filter(x => x.id !== id);
+          save(); renderAll();
+        });
+      });
+    });
+
+    if(!branches.length){
+      const box = document.createElement("div");
+      box.style.border = "1px dashed var(--border)";
+      box.style.borderRadius = "18px";
+      box.style.background = "#fff";
+      box.style.padding = "14px";
+      box.className = "small muted";
+      box.textContent = "No matches. Try a different search.";
+      container.appendChild(box);
+    }
+  }
+
+  function renderVolunteer(){
+    // category dropdown
+    const sel = $("volCategory");
+    sel.innerHTML = "";
+    VOL_CATEGORIES.forEach(c=>{
+      const o = document.createElement("option");
+      o.value = c.key; o.textContent = c.title;
+      sel.appendChild(o);
+    });
+
+    // keep previous selection if possible
+    if(!state._volCategory) state._volCategory = VOL_CATEGORIES[0].key;
+    sel.value = state._volCategory;
+
+    function renderTasks(){
+      const meta = VOL_CATEGORIES.find(c=>c.key===sel.value) || VOL_CATEGORIES[0];
+      $("volDesc").textContent = meta.desc;
+
+      const tasksWrap = $("volTasks");
+      tasksWrap.innerHTML = "";
+      meta.tasks.forEach(t=>{
+        const id = "task_" + cssSafe(t);
+        const row = document.createElement("label");
+        row.style.display = "flex";
+        row.style.gap = "8px";
+        row.style.alignItems = "center";
+        row.style.margin = "6px 0";
+        row.innerHTML = `
+          <input type="checkbox" id="${id}" />
+          <span>${escapeHtml(t)}</span>
+        `;
+        tasksWrap.appendChild(row);
+      });
+    }
+
+    sel.addEventListener("change", ()=>{
+      state._volCategory = sel.value;
+      save();
+      renderTasks();
+      renderRosters();
+    });
+
+    renderTasks();
+    renderRosters();
+  }
+
+  function renderRosters(){
+    const wrap = $("volRosters");
+    wrap.innerHTML = "";
+    VOL_CATEGORIES.forEach(cat=>{
+      const roster = state.volunteers[cat.key] || [];
+      const d = document.createElement("details");
+      d.innerHTML = `
+        <summary>
+          <div>
+            ${escapeHtml(cat.title)}
+            <div class="summary-sub">${roster.length} volunteer${roster.length===1?"":"s"}</div>
+          </div>
+          <div class="pill">${roster.length}</div>
+        </summary>
+        <div class="section" id="vr-${cat.key}"></div>
+      `;
+      wrap.appendChild(d);
+
+      const inner = d.querySelector(`#vr-${cat.key}`);
+      if(!roster.length){
+        const em = document.createElement("div");
+        em.className = "small muted";
+        em.textContent = "No volunteers yet in this category.";
+        inner.appendChild(em);
+      } else {
+        roster.forEach(v=>{
+          const box = document.createElement("div");
+          box.style.border = "1px solid var(--border)";
+          box.style.borderRadius = "18px";
+          box.style.background = "var(--soft)";
+          box.style.padding = "12px";
+          box.style.marginTop = "10px";
+          box.innerHTML = `
+            <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <div style="min-width:240px;">
+                <div style="font-weight:800;">${escapeHtml(v.name)}</div>
+                <div class="small">${escapeHtml(v.email||"")}${(v.email&&v.phone)?" • ":""}${escapeHtml(v.phone||"")}</div>
+                ${v.availability ? `<div class="small"><strong>Availability:</strong> ${escapeHtml(v.availability)}</div>` : ""}
+                ${v.tasks?.length ? `<div class="section">${v.tasks.map(t=>`<span class="pill">${escapeHtml(t)}</span>`).join(" ")}</div>` : ""}
+              </div>
+              <div>
+                <button data-vrm="${v.id}" data-cat="${cat.key}">Remove</button>
+              </div>
+            </div>
+          `;
+          inner.appendChild(box);
+        });
+
+        inner.querySelectorAll("[data-vrm]").forEach(btn=>{
+          btn.addEventListener("click", ()=>{
+            const id = btn.getAttribute("data-vrm");
+            const k = btn.getAttribute("data-cat");
+            state.volunteers[k] = (state.volunteers[k]||[]).filter(x=>x.id!==id);
+            save(); renderAll();
+          });
+        });
+      }
+    });
+  }
+
+  function renderPayments(){
+    // Branch selects
+    setOptions($("quickBranch"), CHILD_BRANCHES);
+    setOptions($("signupBranch"), CHILD_BRANCHES);
+    setOptions($("orderBranch"), CHILD_BRANCHES);
+
+    // shirts grid
+    const g = $("shirtsGrid");
+    g.innerHTML = "";
+    if(!state._shirts) state._shirts = Object.fromEntries(TSHIRT_SIZES.map(s=>[s,0]));
+    TSHIRT_SIZES.forEach(size=>{
+      const box = document.createElement("div");
+      box.style.border="1px solid var(--border)";
+      box.style.borderRadius="18px";
+      box.style.padding="10px";
+      box.style.background="#fff";
+      box.style.display="flex";
+      box.style.alignItems="center";
+      box.style.justifyContent="space-between";
+      box.innerHTML = `
+        <div style="font-weight:700;">${size}</div>
+        <input type="number" min="0" value="${Number(state._shirts[size]||0)}" style="width:90px" data-shirt="${size}">
+      `;
+      g.appendChild(box);
+    });
+
+    g.querySelectorAll("[data-shirt]").forEach(inp=>{
+      inp.addEventListener("input", ()=>{
+        const size = inp.getAttribute("data-shirt");
+        state._shirts[size] = Number(inp.value||0);
+        save();
+      });
+    });
+
+    // dues calc
+    function updateDues(){
+      const people = Math.max(0, Number($("orderPeople").value||0));
+      $("duesTotal").textContent = money(people * 25);
+      $("duesLine").textContent = `25 × ${people} people`;
+    }
+    $("orderPeople").addEventListener("input", updateDues);
+    updateDues();
+
+    // Orders list
+    const list = $("ordersList");
+    list.innerHTML = "";
+    if(!state.orders.length){
+      const em = document.createElement("div");
+      em.className="small muted";
+      em.textContent="No orders yet.";
+      list.appendChild(em);
+    } else {
+      state.orders.forEach(o=>{
+        const card = document.createElement("div");
+        card.style.border="1px solid var(--border)";
+        card.style.borderRadius="22px";
+        card.style.background="var(--soft)";
+        card.style.padding="12px";
+        card.style.marginTop="10px";
+
+        const paidBadge = o.paymentStatus==="paid" ? `<span class="pill"><span class="good">Paid</span></span>` : `<span class="pill">Unpaid</span>`;
+
+        const shirts = o.shirts && Object.keys(o.shirts).length
+          ? Object.entries(o.shirts).map(([s,q])=>`<span class="pill">${escapeHtml(s)}: <strong>${q}</strong></span>`).join(" ")
+          : "";
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <div style="min-width:260px;">
+              <div class="row" style="gap:8px;">
+                <div style="font-weight:900; font-size:16px;">${escapeHtml(o.name)}</div>
+                ${paidBadge}
+                <span class="pill">Branch: <strong>${escapeHtml(o.branch)}</strong></span>
+              </div>
+              <div class="small"><strong>People:</strong> ${o.people} • <strong>Dues:</strong> ${money(o.duesTotal)}</div>
+              ${o.email ? `<div class="small">${escapeHtml(o.email)}</div>` : ""}
+              ${shirts ? `<div class="section"><div class="small" style="font-weight:700;">Tee shirt quantities</div><div class="row">${shirts}</div></div>` : ""}
+              ${o.notes ? `<div class="section small"><strong>Notes:</strong> ${escapeHtml(o.notes)}</div>` : ""}
+            </div>
+            <div>
+              <button data-togglepaid="${o.id}">Toggle paid</button>
+            </div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      list.querySelectorAll("[data-togglepaid]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const id = btn.getAttribute("data-togglepaid");
+          const o = state.orders.find(x=>x.id===id);
+          if(o) o.paymentStatus = (o.paymentStatus==="paid") ? "unpaid" : "paid";
+          save(); renderAll();
+        });
+      });
+    }
+  }
+
+  function renderAll(){
+    renderStats();
+    renderStatement();
+    renderTree();
+    renderVolunteer();
+    renderPayments();
+  }
+
+  /***************
+   * EVENTS
+   ***************/
+  $("familyStatement").addEventListener("input", (e)=>{
+    state.statement = e.target.value;
+    save();
+  });
+
+  $("searchTree").addEventListener("input", ()=> renderTree());
+
+  $("btnExport").addEventListener("click", ()=>{
+    const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "owens-family-reunion-data.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  $("btnReset").addEventListener("click", ()=>{
+    if(!confirm("Reset all saved data on this device?")) return;
+    state = defaultState();
+    localStorage.removeItem(STORAGE_KEY);
+    save();
+    renderAll();
+  });
+
+  // Quick add button
+  $("quickAddBtn").addEventListener("click", ()=>{
+    openModal($("quickBranch").value);
+  });
+
+  // Modal open/close
+  const modal = $("modal");
+  function openModal(branch){
+    $("signupBranch").value = branch || CHILD_BRANCHES[0];
+    $("signupName").value = "";
+    $("signupEmail").value = "";
+    $("signupNotes").value = "";
+    modal.classList.remove("hidden");
+    modal.style.display = "grid";
+    $("signupName").focus();
+  }
+  function closeModal(){
+    modal.classList.add("hidden");
+    modal.style.display = "none";
+  }
+  $("btnOpenSignup").addEventListener("click", ()=> openModal(CHILD_BRANCHES[0]));
+  $("modalClose").addEventListener("click", closeModal);
+  modal.addEventListener("click", (e)=>{ if(e.target === modal) closeModal(); });
+
+  // Modal submit
+  $("signupSubmit").addEventListener("click", ()=>{
+    const branch = $("signupBranch").value;
+    const name = ($("signupName").value||"").trim();
+    if(!name) return alert("Please enter a name.");
+    const member = { id: uid(), name, email: ($("signupEmail").value||"").trim(), notes: ($("signupNotes").value||"").trim(), createdAt: new Date().toISOString() };
+    state.branches[branch].members.unshift(member);
+    save(); renderAll(); closeModal();
+  });
+
+  // Add volunteer
+  $("volAddBtn").addEventListener("click", ()=>{
+    const catKey = $("volCategory").value;
+    const name = ($("volName").value||"").trim();
+    if(!name) return alert("Please enter your name.");
+    const meta = VOL_CATEGORIES.find(c=>c.key===catKey) || VOL_CATEGORIES[0];
+
+    const tasks = meta.tasks.filter(t=>{
+      const cb = document.getElementById("task_" + cssSafe(t));
+      return cb && cb.checked;
+    });
+
+    const entry = {
+      id: uid(),
+      name,
+      email: ($("volEmail").value||"").trim(),
+      phone: ($("volPhone").value||"").trim(),
+      availability: ($("volAvail").value||"").trim(),
+      tasks,
+      createdAt: new Date().toISOString()
+    };
+
+    state.volunteers[catKey].unshift(entry);
+
+    $("volName").value = "";
+    $("volEmail").value = "";
+    $("volPhone").value = "";
+    $("volAvail").value = "";
+    meta.tasks.forEach(t=>{
+      const cb = document.getElementById("task_" + cssSafe(t));
+      if(cb) cb.checked = false;
+    });
+
+    save(); renderAll();
+  });
+
+  // Submit order (demo)
+  $("orderSubmit").addEventListener("click", ()=>{
+    const name = ($("orderName").value||"").trim();
+    if(!name) return alert("Please enter your name.");
+    const email = ($("orderEmail").value||"").trim();
+    const branch = $("orderBranch").value;
+    const people = Math.max(0, Number($("orderPeople").value||0));
+    const notes = ($("orderNotes").value||"").trim();
+
+    const shirts = Object.entries(state._shirts || {})
+      .filter(([_,q])=>Number(q)>0)
+      .reduce((acc,[s,q])=>{ acc[s]=Number(q); return acc; }, {});
+
+    const order = {
+      id: uid(),
+      name, email, branch, people,
+      duesTotal: people * 25,
+      shirts,
+      notes,
+      paymentStatus: "unpaid",
+      createdAt: new Date().toISOString()
+    };
+
+    state.orders.unshift(order);
+
+    $("orderName").value = "";
+    $("orderEmail").value = "";
+    $("orderPeople").value = 1;
+    $("orderNotes").value = "";
+    state._shirts = Object.fromEntries(TSHIRT_SIZES.map(s=>[s,0]));
+
+    save(); renderAll();
+  });
+
+  // Tabs
+  document.querySelectorAll(".tab").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      const t = btn.getAttribute("data-tab");
+      ["pay","orders","paymentsSetup"].forEach(x=>{
+        $("tab-"+x).classList.toggle("hidden", x!==t);
+      });
+    });
+  });
+
+  /***************
+   * UTIL
+   ***************/
+  function escapeHtml(str){
+    return String(str||"")
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;")
+      .replaceAll("'","&#039;");
+  }
+  function cssSafe(str){
+    return String(str||"").replace(/[^a-zA-Z0-9_-]/g,"_");
+  }
+
+  // initial render
+  // Populate selects
+  setOptions($("quickBranch"), CHILD_BRANCHES);
+  setOptions($("signupBranch"), CHILD_BRANCHES);
+  setOptions($("orderBranch"), CHILD_BRANCHES);
+  $("quickBranch").value = CHILD_BRANCHES[0];
+
+  renderAll();
+</script>
+</body>
+</html>
